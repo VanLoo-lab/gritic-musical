@@ -1,0 +1,47 @@
+[build-system]
+# Hatchling 1.32+ matches the rest of the suite; patch_backend injects the
+# Dynamic headers into PKG-INFO after building the source archive so the sdist
+# can advertise patch-specific license, README, and URL metadata.
+requires = ["hatchling>=1.32"]
+build-backend = "patch_backend"
+backend-path = ["."]
+
+[project]
+name = "gritic-musical"
+import-names = ["gritic_musical"]
+version = "0.1.0"
+description = "GRITIC fork of MuSiCal for mutational signature discovery and assignment"
+dynamic = ["license", "readme", "urls"]
+requires-python = ">=3.13"
+license-files = ["LICENSE"]
+dependencies = [
+    "matplotlib>=3.11",
+    "numba>=0.62",
+    "numpy>=2.3",
+    "pandas>=2.3",
+    "scikit-learn>=1.7",
+    "scipy>=1.15",
+    "seaborn>=0.13",
+    "threadpoolctl>=3.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "build>=1.2"]
+
+[dependency-groups]
+packaging-tests = ["pytest>=8", "build>=1.2", "hatchling>=1.32", "pyxdelta>=0.3.0,<0.4", "packaging>=26"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.patch.sdist-metadata]
+license = "MIT"
+readme = "README.md"
+
+[tool.patch.sdist-metadata.urls]
+Repository = "https://github.com/VanLoo-lab/gritic-musical"
+Upstream = "https://github.com/parklab/MuSiCal"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["pyproject.toml", "patch_backend.py", "reconstruct.py", "musical.vcdiff", "LICENSE", "README.md"]
