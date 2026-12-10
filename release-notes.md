@@ -1,6 +1,6 @@
 # gritic-musical release notes
 
-## 0.1.0
+## 0.4.5
 
 First release of the GRITIC fork, based on Park Lab MuSiCal `2b0c246`. It needs Python 3.13 or later, follows [SPEC 0](https://scientific-python.org/specs/spec-0000/) for minimum dependency versions, and installs with pip or uv. Harvard's licence covers the installed application, with Park Lab's MIT notice covering portions of `gritic_musical.cornet` adapted from Sonata v0.1.0. [Installation](README.md#install) · [Licensing](README.md#licence)
 
