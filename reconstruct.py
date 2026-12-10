@@ -13,10 +13,10 @@ from pathlib import Path
 
 UPSTREAM_URL = "https://github.com/parklab/MuSiCal.git"
 UPSTREAM_COMMIT = "2b0c246972376911893b65868c1b756671ef3436"
-TARGET_COMMIT = "39f0cceb8874fff053fc40c9dc9517ab549271e7"
+TARGET_TREE = "7872d373e295f39d60f2dd91ec8693496d378682"
 UPSTREAM_SHA256 = "cea08a82a2c1cb84a1a747e5f43a8c7124e0c00f6016830aeb31e3b12f571156"
-PATCH_SHA256 = "657a7f04a57cb0d9a00ac4677f8384439818added81f4e0a13f96dd334c324ac"
-TARGET_SHA256 = "d65d1e362bcfc43a5a50c1371c27f822e57eb3af89c7a5684e41fea2b21ac91e"
+PATCH_SHA256 = "b9a8346310a35d65fb594fc887253a2920c0c463a99aba3d639c598fdd4f57f6"
+TARGET_SHA256 = "9c8a96935d33e095bb90764d514f757236e95176ca40c311610fc68de7823a54"
 PATCH_FILE = Path(__file__).resolve().with_name("musical.vcdiff")
 
 
@@ -70,7 +70,7 @@ def _archive_upstream(work: Path, output: Path) -> None:
 
 @contextmanager
 def reconstructed_source() -> Iterator[Path]:
-    """Yield the extracted source for TARGET_COMMIT, then remove the temporary tree."""
+    """Yield the extracted source for TARGET_TREE, then remove the temporary tree."""
     _verify(PATCH_FILE, PATCH_SHA256)
     with tempfile.TemporaryDirectory(prefix="gritic-musical-") as temporary:
         work = Path(temporary)
@@ -106,4 +106,4 @@ if __name__ == "__main__":
 
     source, patch, target = sys.argv[1:]
     if not pyxdelta.decode(infile=source, patchfile=patch, outfile=target):
-        sys.exit(f"pyxdelta failed to reconstruct fork commit {TARGET_COMMIT}")
+        sys.exit(f"pyxdelta failed to reconstruct fork tree {TARGET_TREE}")
