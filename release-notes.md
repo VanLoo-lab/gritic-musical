@@ -1,5 +1,12 @@
 # gritic-musical release notes
 
+## 0.4.6
+
+### Changed
+
+- `worker_pool(..., warm_cornet=True)` warms Cornet's Numba JIT kernels under a single-thread limit before spawning fresh worker processes, and `worker_pool(1)` and worker initializers consistently enforce `NUMBA_NUM_THREADS=1` / `numba.set_num_threads(1)`.
+- `Cornet.fit()` materializes contiguous `aux_by_sample` slices before updating sample embeddings.
+
 ## 0.4.5
 
 First release of the GRITIC fork, based on Park Lab MuSiCal `2b0c246`. It needs Python 3.13 or later, follows [SPEC 0](https://scientific-python.org/specs/spec-0000/) for minimum dependency versions, and installs with pip or uv. Harvard's licence covers the installed application, with Park Lab's MIT notice covering portions of `gritic_musical.cornet` adapted from Sonata v0.1.0. [Installation](README.md#install) · [Licensing](README.md#licence)
