@@ -1,5 +1,16 @@
 # gritic-musical release notes
 
+## 0.4.7
+
+### Fixed
+
+- `worker_pool(1)` and parent-side `warm_jit()` now limit active Numba threads via `numba.set_num_threads(1)` without modifying `NUMBA_NUM_THREADS` in the parent environment, preventing `RuntimeError` during cold Numba compilation when `NUMBA_NUM_THREADS` was already initialized to multiple threads.
+- Worker pool initialization enforces single-thread BLAS/OpenMP and Numba limits inside `spawn`, `fork`, and `forkserver` worker processes without polluting a shared `forkserver` daemon's environment.
+- `cornet.warm_jit()` compiles both rank-1 (`n_components=1`) and rank-2 (`n_components=2`) kernel specializations.
+- `DenovoSig.fit()` retains per-rank replicate iteration counts and convergence flags (`n_iter_all`, `converged_all`), and `wrappedMVNMF.fit()` exposes `n_iter` and `converged`.
+- `Cornet.__init__()` rejects identically zero matrices, and `Cornet` / `initialize_mat()` raises an explicit `ValueError` when `init='nndsvd'` produces a zero signature component instead of propagating `NaN`s.
+- Documented `worker_pool(1)`'s single-thread-caller assumption with respect to process-wide thread limits and NumPy's legacy global RNG.
+
 ## 0.4.6
 
 ### Changed
