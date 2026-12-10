@@ -1,5 +1,12 @@
 # gritic-musical release notes
 
+## 0.4.8
+
+### Changed
+
+- Replaced the per-row SciPy `Newton-CG` Python embedding loops in `gritic_musical.cornet` with a fused Numba Cholesky-Newton solver (`_cornet_step_block` and `_update_embeddings`) using a hybrid BLAS Hessian (`n_other >= 64` and `dim >= 8`), progressive diagonal damping with a safeguarded steepest-ascent fallback, a cancellation-free `expm1`/Taylor Armijo check, cached `gammaln_sum` evaluation in `poisson_llh()` / `elbo_cornet()`, and removal of unused per-iteration Cornet helper kernels.
+- Flattened `(n_components, replicate)` dispatch in `DenovoSig._run_jobs()` (largest `n_components` first) and `(grid_point, replicate)` dispatch in `DenovoSig.validate_grid()` with `chunksize=1` on `parallel_map()`, compact `_ReplicateResult` worker payloads omitting input count matrices, and an early skip of `OptimalK` gap-statistic evaluation in `_select_n_components()` when only one component count is tested.
+
 ## 0.4.7
 
 ### Fixed
