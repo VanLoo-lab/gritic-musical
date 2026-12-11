@@ -1,5 +1,16 @@
 # gritic-musical release notes
 
+## 0.4.10
+
+### Changed
+
+- Synchronized the package version to `0.4.10` with the rest of the GRITIC suite.
+- Deferred NumPy/Pandas/Numba imports in `gritic_musical` (`__init__.py` and `catalog.py`) so catalog path and metadata lookups stay lightweight.
+
+### Fixed
+
+- Improved Cornet line-search numerical stability for extreme log-rates.
+
 ## 0.4.8
 
 ### Changed

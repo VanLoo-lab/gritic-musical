@@ -9,7 +9,7 @@ backend-path = ["."]
 [project]
 name = "gritic-musical"
 import-names = ["gritic_musical"]
-version = "0.4.8"
+version = "0.4.10"
 description = "GRITIC fork of MuSiCal for mutational signature discovery and assignment"
 dynamic = ["license", "readme", "urls"]
 requires-python = ">=3.13"
