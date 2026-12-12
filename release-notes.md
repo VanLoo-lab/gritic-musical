@@ -1,5 +1,11 @@
 # gritic-musical release notes
 
+## 0.4.12
+
+### Changed
+
+- Synchronized the package version to `0.4.12` with the rest of the GRITIC suite.
+
 ## 0.4.10
 
 ### Changed
